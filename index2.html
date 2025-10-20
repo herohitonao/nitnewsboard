@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            margin-top: 10px;
+            height: 500px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            background-color: #001D1B;
+            
+        }
+        
+        
+        .col3{
+            height: 100%;
+            width: 30%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            
+            
+        }
+        .col8{
+            height: 100%;
+            width: 69%;
+            display: grid;
+            place-content: center;
+        }
+        
+       
+    .paragraph {
+      display: none; /* Hides the paragraphs initially */
+      /* border: 1px solid blue; */
+      padding: 50px;
+      margin-top: 10px;
+      font-size: 23px; 
+      font-family: Helvetica; 
+      font-weight: lighter;
+      line-height: 24.15px;
+      word-wrap: break-word;
+      text-align: justify;
+      
+    }
+
+    .active {
+      display: block; /* Shows the paragraph when this class is added */
+      /* background-color: #f0f0f0; */
+    }
+    
+
+    #text1, #text2, #text3, #text4, #text5, #text6{
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      background-color: #013A33;
+      height:12%;
+      margin: 10px 10px 10px 15px;
+      /* border: 2px solid #006A58; */
+      border-radius: 9px; 
+      outline: 3px #006A58 solid;
+      display: flex;
+      justify-content: left;
+      align-items: center;
+      font-size: 23px; 
+      font-family: Helvetica;
+      font-weight: 700;
+      word-wrap: break-word;
+     
+    }
+    img{
+        margin-left: 40px;
+    }
+
+    #contentDiv{
+      background-color: #013A33;
+      height: 480px;
+      width: 65vw;
+      color: white;
+      display: grid;
+      place-content: center;
+      border-radius: 9px;
+    }
+   
+        
+    </style>
+</head>
+<body>
+    
+     <div class="container">
+        <div class="col3">
+             <p id="text1" onclick="showParagraph('p1')"><img src="information-button 1.svg" alt="information-button"  height="25px"> &nbsp;News Board</p>
+             <p id="text2" onclick="showParagraph('p2')"><img src="information-button 2.svg" alt="information-button"  height="25px"> &nbsp;Academic Notice</p>
+             <p id="text3" onclick="showParagraph('p3')"><img src="information-button 3.svg" alt="information-button"  height="25px"> &nbsp;Tender</p>
+             <p id="text4" onclick="showParagraph('p4')"><img src="information-button 6.svg" alt="information-button"  height="25px"> &nbsp;Vacancies</p>
+             <p id="text5" onclick="showParagraph('p5')"><img src="information-button 4.svg" alt="information-button"  height="25px"> &nbsp;Upcoming Events</p>
+             <p id="text6" onclick="showParagraph('p6')"><img src="information-button 5.svg" alt="information-button"  height="25px"> &nbsp;Office orders & Circulars</p>
+        </div> 
+        <div class="col8">
+            <div id="contentDiv">
+                <p id="p1" class="paragraph active">NIT Manipur is one of the ten new National Institutes of Technology established by the Government of India in 2010 under the Eleventh Five-Year Plan. It was founded to enhance the quality of technical education and promote research and innovation, especially in the North-Eastern region of the country. <br> <br>The institute focuses on producing skilled engineers and researchers through quality teaching, modern infrastructure, and collaborative learning. Over the years, it has grown into a center for academic excellence, contributing to technological advancement and regional development. <br><br>NIT Manipur also emphasizes holistic student development through various clubs, technical societies, and cultural activities. The campus regularly hosts technical fests, workshops, and research seminars, providing students with opportunities to explore their creativity and leadership skills while fostering a spirit of innovation and collaboration. </p>
+                <p id="p2" class="paragraph">This is the academic notice</p>
+                <p id="p3" class="paragraph">This is the tender</p>
+                <p id="p4" class="paragraph">This is the vacancies</p>
+                <p id="p5" class="paragraph">This is the upcoming events</p>
+                <p id="p6" class="paragraph">This is the office orders and circulars</p>
+            </div>
+        </div>
+    </div>
+
+     <script>
+    function showParagraph(paragraphId) {
+      // 1. Get all paragraphs inside the contentDiv
+      const paragraphs = document.querySelectorAll('#contentDiv .paragraph');
+
+      // 2. Loop through all paragraphs and hide them (remove the 'active' class)
+      paragraphs.forEach(p => {
+        p.classList.remove('active');
+      });
+
+      // 3. Find the requested paragraph and show it (add the 'active' class)
+      const newParagraph = document.getElementById(paragraphId);
+      if (newParagraph) {
+        newParagraph.classList.add('active');
+      }
+    }
+  </script>
+
+</body>
+</html>
